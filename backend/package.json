@@ -1,0 +1,32 @@
+{
+  "name": "backend",
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "typecheck": "cf workers types && tsc",
+    "contract:emit": "prisma contract emit"
+  },
+  "dependencies": {
+    "@prisma/orm-family-sql": "8.0.0-rc.28",
+    "@prisma/orm-framework": "8.0.0-rc.28",
+    "@prisma/orm-postgres": "^8.0.0-rc.28",
+    "@prisma/orm-target-postgres": "8.0.0-rc.28",
+    "@prisma/orm-toolchain": "8.0.0-rc.28",
+    "@types/pg": "^8.23.1",
+    "dotenv": "^18.0.10",
+    "hono": "^5.0.0",
+    "pg": "^8.23.1",
+    "temporal-polyfill": "^1.0.9"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.10",
+    "@hono/cli": "^1.0.0",
+    "@types/node": "^26.6.12",
+    "cf": "^1.0.0-rc.9",
+    "prisma": "^8.0.0-rc.43",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0"
+  }
+}
