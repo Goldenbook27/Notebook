@@ -66,10 +66,7 @@ Create a `.env` file in the `backend` folder. Never commit it.
 # Pooled connection string, used by the running app
 DATABASE_URL="postgres://USER:PASSWORD@HOST:5432/postgres?sslmode=require"
 
-# Direct connection string, used for migrations (optional)
-DIRECT_URL="postgres://USER:PASSWORD@HOST:5432/postgres?sslmode=require"
 
-# [Add any other variables your app needs, such as JWT_SECRET]
 ```
 
 ### 4. Create the database tables
@@ -85,7 +82,7 @@ npx prisma db init
 npm run dev
 ```
 
-The API runs at `http://localhost:3000` (change the port in your server file if needed).
+The API runs at `http://localhost:3000`.
 
 ## Database workflow
 
@@ -123,7 +120,7 @@ npx prisma db migrate
 
 ## Deployment
 
-[Describe where the backend and frontend are hosted, for example Render, Railway, or Vercel, and which environment variables to set there.]
+
 
 ## Contributing
 
