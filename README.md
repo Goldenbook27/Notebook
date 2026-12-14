@@ -9,7 +9,7 @@ A simple blogging website where users can sign up, write posts, and publish them
 - Create, edit and delete posts
 - Draft and published states for each post
 - Created and updated timestamps on users and posts
-- [Add your own: comments, tags, search, markdown support, and so on]
+
 
 ## Tech stack
 
@@ -18,7 +18,7 @@ A simple blogging website where users can sign up, write posts, and publish them
 | Backend | [Hono](https://hono.dev) (TypeScript) |
 | ORM | [Prisma ORM 8](https://www.prisma.io/docs) |
 | Database | PostgreSQL ([Prisma Postgres](https://www.prisma.io/postgres) with connection pooling) |
-| Frontend | [Your frontend, for example React or Next.js] |
+| Frontend | 
 
 ## Project structure
 
