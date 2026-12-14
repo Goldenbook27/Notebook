@@ -89,8 +89,8 @@ The API runs at `http://localhost:3000`.
 The data models live in `src/prisma/contract.prisma`. After you change them:
 
 ```bash
-npx prisma contract emit      # regenerate contract.json and contract.d.ts
-npx prisma db update          # quick: apply the change directly
+npx prisma contract emit      
+npx prisma db update          
 ```
 
 For tracked migrations:
@@ -111,7 +111,7 @@ npx prisma db migrate
 | `PUT` | `/posts/:id` | Update a post |
 | `DELETE` | `/posts/:id` | Delete a post |
 
-> Update this table to match the routes you have actually built.
+
 
 ## Data models
 
