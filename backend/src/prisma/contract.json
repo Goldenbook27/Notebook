@@ -4,8 +4,8 @@
   "target": "postgres",
   "profileHash": "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310",
   "roots": {
-    "Post": {
-      "model": "Post",
+    "Blog": {
+      "model": "Blog",
       "namespace": "public"
     },
     "User": {
@@ -17,7 +17,7 @@
     "namespaces": {
       "public": {
         "models": {
-          "Post": {
+          "Blog": {
             "fields": {
               "authorId": {
                 "nullable": false,
@@ -118,7 +118,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "Post"
+              "table": "Blog"
             }
           },
           "User": {
@@ -173,7 +173,7 @@
               }
             },
             "relations": {
-              "posts": {
+              "blogs": {
                 "cardinality": "1:N",
                 "on": {
                   "localFields": [
@@ -184,7 +184,7 @@
                   ]
                 },
                 "to": {
-                  "model": "Post",
+                  "model": "Blog",
                   "namespace": "public"
                 }
               }
@@ -223,7 +223,7 @@
       "public": {
         "entries": {
           "table": {
-            "Post": {
+            "Blog": {
               "columns": {
                 "authorId": {
                   "codecId": "pg/text@1",
@@ -278,14 +278,14 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Post_authorId_idx_e47547ed"
+                    "name": "Blog_authorId_idx_e47547ed"
                   },
                   "source": {
                     "columns": [
                       "authorId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Post"
+                    "tableName": "Blog"
                   },
                   "target": {
                     "columns": [
@@ -301,8 +301,8 @@
                   "columns": [
                     "authorId"
                   ],
-                  "name": "Post_authorId_idx_e47547ed",
-                  "prefix": "Post_authorId_idx",
+                  "name": "Blog_authorId_idx_e47547ed",
+                  "prefix": "Blog_authorId_idx",
                   "unique": false
                 }
               ],
@@ -377,10 +377,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "38b6ada8e23fd362db997a5117815c1231499e5cd57429d1d6700913deac82d1"
+    "storageHash": "40e5cf8c60c0c39a1ce3707beea911f4502a3fab619147ea38eb4e1ac7116530"
   },
   "execution": {
-    "executionHash": "469b64f0339f631dad972b64b162cd7673ed8f08d6c3fbfc8e8f7279869a059d",
+    "executionHash": "b8fc36dfc21c518768c0d12b7366b3abe9677d9ade2d34bdf02e229e9c6c38a7",
     "mutations": {
       "defaults": [
         {
@@ -389,7 +389,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Post",
+            "entry": "Blog",
             "field": "id",
             "namespace": "public"
           }
@@ -410,7 +410,7 @@
             }
           },
           "ref": {
-            "entry": "Post",
+            "entry": "Blog",
             "field": "updatedAt",
             "namespace": "public"
           }

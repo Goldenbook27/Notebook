@@ -1,0 +1,290 @@
+[
+  {
+    "id": "renameTable.Post",
+    "label": "Rename table \"Post\" to \"Blog\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Blog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Post\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Post\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Post\""
+        }
+      },
+      {
+        "description": "ensure table \"Blog\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Blog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Blog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename table \"Post\" to \"Blog\"",
+        "sql": "ALTER TABLE \"public\".\"Post\" RENAME TO \"Blog\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Blog\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Blog\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Blog\""
+        }
+      },
+      {
+        "description": "verify table \"Post\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Post\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Post\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "primaryKey.public.Blog.Post_pkey.rename",
+    "label": "Rename primary key \"Post_pkey\" to \"Blog_pkey\" on \"Blog\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "primaryKey",
+        "name": "Blog_pkey",
+        "table": "Blog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Post_pkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Post_pkey",
+          "public",
+          "\"public\".\"Blog\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Post_pkey\" on \"Blog\""
+        }
+      },
+      {
+        "description": "ensure constraint \"Blog_pkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Blog_pkey",
+          "public",
+          "\"public\".\"Blog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Blog_pkey\" on \"Blog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename primary key \"Post_pkey\" to \"Blog_pkey\"",
+        "sql": "ALTER TABLE \"public\".\"Blog\" RENAME CONSTRAINT \"Post_pkey\" TO \"Blog_pkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"Blog_pkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Blog_pkey",
+          "public",
+          "\"public\".\"Blog\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Blog_pkey\" on \"Blog\""
+        }
+      },
+      {
+        "description": "verify constraint \"Post_pkey\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Post_pkey",
+          "public",
+          "\"public\".\"Blog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Post_pkey\" on \"Blog\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.public.Blog.Post_authorId_fkey.rename",
+    "label": "Rename foreign key \"Post_authorId_fkey\" to \"Blog_authorId_fkey\" on \"Blog\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Blog_authorId_fkey",
+        "table": "Blog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Post_authorId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Post_authorId_fkey",
+          "public",
+          "\"public\".\"Blog\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Post_authorId_fkey\" on \"Blog\""
+        }
+      },
+      {
+        "description": "ensure constraint \"Blog_authorId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Blog_authorId_fkey",
+          "public",
+          "\"public\".\"Blog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Blog_authorId_fkey\" on \"Blog\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename foreign key \"Post_authorId_fkey\" to \"Blog_authorId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Blog\" RENAME CONSTRAINT \"Post_authorId_fkey\" TO \"Blog_authorId_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"Blog_authorId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Blog_authorId_fkey",
+          "public",
+          "\"public\".\"Blog\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Blog_authorId_fkey\" on \"Blog\""
+        }
+      },
+      {
+        "description": "verify constraint \"Post_authorId_fkey\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Post_authorId_fkey",
+          "public",
+          "\"public\".\"Blog\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Post_authorId_fkey\" on \"Blog\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.public.Blog.Post_authorId_idx_e47547ed.rename",
+    "label": "Rename index \"Post_authorId_idx_e47547ed\" to \"Blog_authorId_idx_e47547ed\" on \"Blog\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Blog_authorId_idx_e47547ed",
+        "table": "Blog"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Post_authorId_idx_e47547ed\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Post_authorId_idx_e47547ed\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"Post_authorId_idx_e47547ed\""
+        }
+      },
+      {
+        "description": "ensure index \"Blog_authorId_idx_e47547ed\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Blog_authorId_idx_e47547ed\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Blog_authorId_idx_e47547ed\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename index \"Post_authorId_idx_e47547ed\" to \"Blog_authorId_idx_e47547ed\"",
+        "sql": "ALTER INDEX \"public\".\"Post_authorId_idx_e47547ed\" RENAME TO \"Blog_authorId_idx_e47547ed\"",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Blog_authorId_idx_e47547ed\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Blog_authorId_idx_e47547ed\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"Blog_authorId_idx_e47547ed\""
+        }
+      },
+      {
+        "description": "verify index \"Post_authorId_idx_e47547ed\" no longer exists",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Post_authorId_idx_e47547ed\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Post_authorId_idx_e47547ed\""
+        }
+      }
+    ]
+  }
+]

@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'38b6ada8e23fd362db997a5117815c1231499e5cd57429d1d6700913deac82d1'>;
+  StorageHashBase<'40e5cf8c60c0c39a1ce3707beea911f4502a3fab619147ea38eb4e1ac7116530'>;
 export type ExecutionHash =
-  ExecutionHashBase<'469b64f0339f631dad972b64b162cd7673ed8f08d6c3fbfc8e8f7279869a059d'>;
+  ExecutionHashBase<'b8fc36dfc21c518768c0d12b7366b3abe9677d9ade2d34bdf02e229e9c6c38a7'>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
 
@@ -304,14 +304,14 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
-  export type public_Post = {
-    authorId: FieldOutputTypes['public']['Post']['authorId'];
-    content: FieldOutputTypes['public']['Post']['content'];
-    createdAt: FieldOutputTypes['public']['Post']['createdAt'];
-    id: FieldOutputTypes['public']['Post']['id'];
-    published: FieldOutputTypes['public']['Post']['published'];
-    title: FieldOutputTypes['public']['Post']['title'];
-    updatedAt: FieldOutputTypes['public']['Post']['updatedAt'];
+  export type public_Blog = {
+    authorId: FieldOutputTypes['public']['Blog']['authorId'];
+    content: FieldOutputTypes['public']['Blog']['content'];
+    createdAt: FieldOutputTypes['public']['Blog']['createdAt'];
+    id: FieldOutputTypes['public']['Blog']['id'];
+    published: FieldOutputTypes['public']['Blog']['published'];
+    title: FieldOutputTypes['public']['Blog']['title'];
+    updatedAt: FieldOutputTypes['public']['Blog']['updatedAt'];
     author: public_User;
     readonly [RelationKeys]?: 'author';
   };
@@ -322,14 +322,14 @@ export namespace Models {
     name: FieldOutputTypes['public']['User']['name'];
     password: FieldOutputTypes['public']['User']['password'];
     updatedAt: FieldOutputTypes['public']['User']['updatedAt'];
-    posts: public_Post[];
-    readonly [RelationKeys]?: 'posts';
+    blogs: public_Blog[];
+    readonly [RelationKeys]?: 'blogs';
   };
 }
 
 export declare const models: {
   public: {
-    Post: Models.public_Post;
+    Blog: Models.public_Blog;
     User: Models.public_User;
   };
 };
@@ -352,7 +352,7 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
-            readonly Post: {
+            readonly Blog: {
               columns: {
                 readonly authorId: {
                   readonly dataType: 'pg/text';
@@ -408,8 +408,8 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'Post_authorId_idx_e47547ed';
-                  readonly prefix: 'Post_authorId_idx';
+                  readonly name: 'Blog_authorId_idx_e47547ed';
+                  readonly prefix: 'Blog_authorId_idx';
                   readonly columns: readonly ['authorId'];
                   readonly unique: false;
                 },
@@ -418,7 +418,7 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Post';
+                    readonly tableName: 'Blog';
                     readonly columns: readonly ['authorId'];
                   };
                   readonly target: {
@@ -487,14 +487,14 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
-    readonly Post: { readonly namespace: 'public' & NamespaceId; readonly model: 'Post' };
+    readonly Blog: { readonly namespace: 'public' & NamespaceId; readonly model: 'Blog' };
     readonly User: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
   };
   readonly domain: {
     readonly namespaces: {
       readonly public: {
         readonly models: {
-          readonly Post: {
+          readonly Blog: {
             readonly fields: {
               readonly authorId: {
                 readonly nullable: false;
@@ -545,7 +545,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Post';
+              readonly table: 'Blog';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly authorId: { readonly column: 'authorId' };
@@ -594,8 +594,8 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
-              readonly posts: {
-                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Post' };
+              readonly blogs: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Blog' };
                 readonly cardinality: '1:N';
                 readonly on: {
                   readonly localFields: readonly ['id'];
@@ -650,7 +650,7 @@ type ContractBase = Omit<
         {
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Post';
+            readonly entry: 'Blog';
             readonly field: 'id';
             readonly namespace: 'public';
           };
@@ -667,7 +667,7 @@ type ContractBase = Omit<
             readonly params: { readonly precision: 3 };
           };
           readonly ref: {
-            readonly entry: 'Post';
+            readonly entry: 'Blog';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
           };

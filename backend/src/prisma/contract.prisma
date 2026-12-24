@@ -5,12 +5,12 @@ model User {
   email     String             @unique
   name      String?
   password  String
-  posts     Post[]
+  blogs     Blog[]
   createdAt DateTime           @default(now()) 
   updatedAt temporal.UpdatedAt
 }
 
-model Post {
+model Blog {
   id        String             @id @onCreate(uuid())
   title     String
   content   String
