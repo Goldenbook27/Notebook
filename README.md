@@ -120,6 +120,23 @@ npx prisma db migrate
 
 ## Deployment
 
+To deploy backend on Cloudflare Workers
+
+```
+npm run deploy
+```
+
+with environement variables 
+
+```
+cf deploy --secrets-file [your secrets file]
+```
+
+To login
+
+```
+cf auth login
+```
 
 
 ## Contributing
