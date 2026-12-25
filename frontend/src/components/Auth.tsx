@@ -18,7 +18,7 @@ export const Auth = ({type}:{type: 'signup'|'signin'})=>{
             const response = await axios.post(`${BACKEND_URL}/api/v1/user/${type === 'signup' ? 'signup' : 'signin'}`,signupInputs);            
             const jwt = await response.data.jwt
             localStorage.setItem("token",jwt)
-            navigate('/blog')
+            navigate('/blogs')
         } catch (error) {
             alert('Error while signing up'+error)
         }
