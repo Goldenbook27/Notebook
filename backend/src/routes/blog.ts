@@ -88,7 +88,11 @@ blogRouter.put('/', async(c)=>{
 
 blogRouter.get('/bulk',async(c)=>{
   try {
-    const blogs = await db.orm.public.Blog.where({}).all()
+    const blogs = await db.orm.public.Blog
+  .select("id", "title", "content")
+  .include("author", (author) => author.select("name"))
+  .all();
+    
     return c.json({
         blogs
     })
@@ -101,7 +105,8 @@ blogRouter.get('/bulk',async(c)=>{
 blogRouter.get('/:id',async(c)=>{
   const id = c.req.param('id')
   try {
-    const blog = await db.orm.public.Blog.where({id:id}).first()
+    const blog = await db.orm.public.Blog.where({id:id}).select("id", "title", "content","createdAt","published","updatedAt")
+  .include("author", (author) => author.select("name")).first()
 
     return c.json({blog})
   } catch (error) {
