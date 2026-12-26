@@ -1,4 +1,3 @@
-import axios from "axios"
 import { Avatar } from "./Avatar"
 import { Link } from "react-router-dom"
 
