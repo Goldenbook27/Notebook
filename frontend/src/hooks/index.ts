@@ -43,6 +43,7 @@ export const useBlogs = ()=>{
     const [loading , setLoading] = useState(true)
     const [blogs, setBlogs] = useState<Blog[]>([])
     useEffect(()=>{
+        console.log("backend_url"+BACKEND_URL)
         const response = axios.get(`${BACKEND_URL}/api/v1/blog/bulk`,{
             headers:{
                 Authorization: 'Bearer'+" "+localStorage.getItem("token")
