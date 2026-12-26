@@ -14,7 +14,7 @@ export const BlogCard = ({id,authorName,title,content,publishedDate}:BlogCardTyp
         <Link to={`/blog/${id}`}>
         <div className="border-b-2 border-slate-200 pb-4 w-full py-2 cursor-pointer">
         <div className="flex">
-            <Avatar name={authorName}/>
+            <div><Avatar name={authorName} size={10}/></div>
             <div className="font-extralight text-sm pl-2 flex justify-center flex-col">
                 {authorName}
             </div>
